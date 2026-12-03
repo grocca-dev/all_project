@@ -4,7 +4,7 @@ import sqlite3 # On importe le connecteur à SQLite
 from config import Config # On importe notre fichier config.py, pour éviter de polluer notre app.py
 
 monSite = Flask(__name__) # Constructeur du site avec Flask
-monSite.config.from_object(Config) # "Flask, prends toutes les variables dans la classe Config et ajoute-les à la configuration de mon monSitelication"
+monSite.config.from_object(Config) # "Flask, prends toutes les variables dans la classe Config et ajoute-les à la configuration de mon monSite"
 
 # Connexion à la page index.html
 
@@ -16,21 +16,21 @@ def index():
 def get_db():
     # Si le fichier existe, on se connecte
     # Si le fichier n'existe pas, on le crée ainsi, et on se connecte
-    return sqlite3.connect(monSite.config["gameshelf"])
+    return sqlite3.connect(monSite.config["DATABASE"])
 
 # Connexion à la DB SQLite
 @monSite.route("/dbroute")
-def index():
+def dbroute():
     db = get_db()
 
     cursor = db.cursor()
 
     # """...""" -> Pour pouvoir ecrire du texte sur plusieurs lignes
+
     cursor.execute("""
-            CREATE TABLE utilisateurs (
-            id integer PRIMARY KEY,
-            pseudo VARCHAR(100)
-        """)
+    SELECT titre, note FROM jeux ORDER BY note ASC;
+    """)
+
     
     # On recupere toutes ces données dans une variable
     datas = cursor.fetchall()
@@ -41,3 +41,6 @@ def index():
 
     # On retrourne la variable contenant toutes nos données. On peut donc sortir cette fonction de la route actuelle, et simplement appeler cette fonction dans une autre page si on le souhaite (comme on le fait pour getdb() )
     return str(datas)
+
+
+monSite.run(debug=True)

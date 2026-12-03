@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  background-image: url("https://64.media.tumblr.com/44e65b50bf2a61d2d7b77876606ea48d/41724d152ff74b59-52/s2048x3072_c1198,0,98750,100000/3f8c23db71ae6d1df42d875f23149021b0dc5086.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: #ffffff;
+}
+
+h1, h2, h3, h4 {
+  color: #ffffff;
+}
+
+.home-title {
+  max-width: 420px;
+  margin: 0 auto 12px;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(128, 0, 128, 0.65);
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.title-section {
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+form {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* Grille alignée et responsive */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+  align-items: center
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.75);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-style: ridge;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6);
+}
+
+.card-title {
+  margin: 0;
+  min-height: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Même cadre photo pour toutes les cartes */
+.card img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 6px;
+}
+
+.card p {
+  width: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  color: #ffffff;
+  font-size: 14px;
+  background-color: rgba(128, 0, 128, 0.55);
+  border-radius: 8px;
+}
+
+/* Pousse les derniers éléments en bas pour aligner le pied des cartes */
+.card p:last-child {
+  margin-top: auto;
+}
+
+li {
+  color: #ffffff;
+  list-style-type: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  font-size: 14px;
+}
+
+#cosmic {
+  background-color: rgba(0, 0, 255, 0.45);
+}
+
+#solar {
+  background-color: rgba(202, 138, 4, 0.55);
+}
+
+#lunar {
+  background-color: rgba(128, 128, 128, 0.55);
+}
+
+#stellar {
+  background-color: rgba(101, 163, 13, 0.55);
+}
