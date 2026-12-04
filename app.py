@@ -1,46 +1,54 @@
+
 from flask import Flask, render_template, jsonify
 import requests
-import sqlite3 # On importe le connecteur à SQLite
-from config import Config # On importe notre fichier config.py, pour éviter de polluer notre app.py
+import sqlite3
+from config import Config
 
-monSite = Flask(__name__) # Constructeur du site avec Flask
-monSite.config.from_object(Config) # "Flask, prends toutes les variables dans la classe Config et ajoute-les à la configuration de mon monSite"
-
-# Connexion à la page index.html
+monSite = Flask(__name__)
+monSite.config.from_object(Config)
 
 @monSite.route("/")
 def index():
     return render_template("index.html")
 
-# Creer le fichier automatiquement
+@monSite.route("/projet1")
+def projet1():
+    return render_template("home1.html")
+
+@monSite.route("/projet2")
+def projet2():
+    return render_template("home2.html")
+
+# Connexion à la base de données
 def get_db():
-    # Si le fichier existe, on se connecte
-    # Si le fichier n'existe pas, on le crée ainsi, et on se connecte
     return sqlite3.connect(monSite.config["DATABASE"])
+
 
 # Connexion à la DB SQLite
 @monSite.route("/dbroute")
 def dbroute():
-    db = get_db()
 
+    db = get_db()
     cursor = db.cursor()
 
-    # """...""" -> Pour pouvoir ecrire du texte sur plusieurs lignes
-
+    # Récupérer toutes les données de la table jeux
     cursor.execute("""
-    SELECT titre, note FROM jeux ORDER BY note ASC;
+        SELECT * FROM jeux;
     """)
 
-    
-    # On recupere toutes ces données dans une variable
+    # Récupérer les données
     datas = cursor.fetchall()
 
-    # commit : ctrl + S (save). close : on ferme la DB proprement
-    db.commit()
+    # Récupérer les noms des colonnes
+    colonnes = [description[0] for description in cursor.description]
+
+    # Convertir les données en JSON
+    resultats = [dict(zip(colonnes, ligne)) for ligne in datas]
+
     db.close()
 
-    # On retrourne la variable contenant toutes nos données. On peut donc sortir cette fonction de la route actuelle, et simplement appeler cette fonction dans une autre page si on le souhaite (comme on le fait pour getdb() )
-    return str(datas)
+    # Retourner les données au format JSON
+    return jsonify(resultats)
 
 
 monSite.run(debug=True)
