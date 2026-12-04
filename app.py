@@ -13,20 +13,6 @@ def index():
 
 @monSite.route("/projet1")
 def projet1():
-    return render_template("home1.html")
-
-@monSite.route("/projet2")
-def projet2():
-    return render_template("home2.html")
-
-# Connexion à la base de données
-def get_db():
-    return sqlite3.connect(monSite.config["DATABASE"])
-
-
-# Connexion à la DB SQLite
-@monSite.route("/dbroute")
-def dbroute():
 
     db = get_db()
     cursor = db.cursor()
@@ -47,8 +33,17 @@ def dbroute():
 
     db.close()
 
-    # Retourner les données au format JSON
-    return jsonify(resultats)
+    return render_template("home1.html", jeux=datas)
 
+@monSite.route("/projet2")
+def projet2():
+    return render_template("home2.html")
+
+# Connexion à la base de données
+def get_db():
+    return sqlite3.connect(monSite.config["DATABASE"])
 
 monSite.run(debug=True)
+
+    # # Retourner les données au format JSON
+    # return jsonify(resultats)
