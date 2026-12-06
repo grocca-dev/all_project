@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dragon.css') }}">
+  <title>Bibliothèques des joueurs</title>
+</head>
+<body>
+
+  <h2 class="home-title">Bibliothèques des joueurs</h2>
+
+  <div class="lien-centre">
+    <a href="/projet1">Retour à ma bibliothèque</a>
+  </div>
+
+  <div class="cards">
+    {% for utilisateur in utilisateurs %}
+      <div class="card">
+        <h3 class="card-title">{{ utilisateur["pseudo"] }}</h3>
+        <p>{{ utilisateur["nombre_jeux"] }} jeu(x)</p>
+        <a href="/bibliotheques/{{ utilisateur['pseudo'] }}">
+          Voir sa bibliothèque
+        </a>
+      </div>
+    {% else %}
+      <p>Aucun utilisateur n’est enregistré.</p>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

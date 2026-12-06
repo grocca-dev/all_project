@@ -1,0 +1,77 @@
+/* Page de modification */
+body:has(form[action^="/modifier/"]) {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #38205f 0, transparent 40%),
+    #100c20;
+}
+
+body:has(form[action^="/modifier/"]) h1 {
+  margin: 35px 0 20px;
+  color: #e9d5ff;
+  text-align: center;
+  text-shadow: 0 0 14px #a855f7;
+}
+
+form[action^="/modifier/"] {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  padding: 26px;
+  color: #f4edff;
+  background: linear-gradient(145deg, #21133d, #100c20);
+  border: 1px solid #8b5cf6;
+  border-radius: 16px;
+  box-shadow: 0 0 22px #7c3aed55;
+}
+
+form[action^="/modifier/"] label {
+  display: block;
+  margin: 14px 0 6px;
+  color: #d8b4fe;
+  font-weight: bold;
+}
+
+form[action^="/modifier/"] input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 13px;
+  color: #fff;
+  background: #160f2b;
+  border: 1px solid #6841a5;
+  border-radius: 8px;
+  outline: none;
+}
+
+form[action^="/modifier/"] input:focus {
+  border-color: #c084fc;
+  box-shadow: 0 0 10px #a855f788;
+}
+
+form[action^="/modifier/"] button,
+body:has(form[action^="/modifier/"]) > a {
+  display: inline-block;
+  margin: 20px 8px 0 0;
+  padding: 11px 16px;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  border: 1px solid #c084fc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+form[action^="/modifier/"] button:hover,
+body:has(form[action^="/modifier/"]) > a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px #c084fcaa;
+}
+
+@media (max-width: 600px) {
+  form[action^="/modifier/"] {
+    margin: 16px;
+    padding: 20px;
+  }
+}

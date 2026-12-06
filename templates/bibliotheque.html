@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dragon.css') }}">
+  <title>Bibliothèque de {{ pseudo }}</title>
+</head>
+<body>
+
+  <h2 class="home-title">Bibliothèque de {{ pseudo }}</h2>
+
+  <div class="lien-centre">
+    <a href="/bibliotheques">Retour aux bibliothèques</a>
+  </div>
+
+  <div class="cards">
+    {% for jeu in jeux %}
+      <div class="card">
+        <h3 class="card-title">{{ jeu["titre"] }}</h3>
+
+        {% if jeu["url_jaquette"] %}
+          <img
+            class="dragon_img"
+            src="{{ jeu['url_jaquette'] }}"
+            alt="Jaquette de {{ jeu['titre'] }}"
+          >
+        {% endif %}
+
+        <p>Année : {{ jeu["annee_sortie"] }}</p>
+        <p>Genre : {{ jeu["genre"] }}</p>
+        <p>Plateforme : {{ jeu["plateforme"] }}</p>
+        <p>Note : {{ jeu["note"] }}</p>
+        <p>Statut : {{ jeu["statut"] }}</p>
+      </div>
+    {% else %}
+      <p>Cette bibliothèque ne contient encore aucun jeu.</p>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

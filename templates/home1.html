@@ -1,42 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../static/css/dragon.css">
-    <script src="../static/js/script2.js" defer></script>
-    <title>Dragon Spatial</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dragon.css') }}">
+  <title>Dracospedia</title>
 </head>
 <body>
-    
-</button>
-<h2 class="home-title">Dracospedia</h2>
 
-<h3 class="title-section">Ma collection de jeux</h3>
+  <h2 class="home-title">Dracospedia</h2>
+  <h3 class="title-section">Ma collection de jeux</h3>
 
-<div class="cards">
+  <form id="ajoutJeu" action="/add" method="post">
+    <input type="text" name="titre" placeholder="Titre du jeu" required>
+    <input type="number" name="annee_sortie" placeholder="Année">
+    <input type="text" name="genre" placeholder="Genre">
+    <input type="text" name="plateforme" placeholder="Plateforme">
+    <input type="text" name="developpeur" placeholder="Développeur">
+    <input type="number" name="note" min="0" max="10" step="0.1" placeholder="Note">
+    <input type="text" name="statut" placeholder="Statut">
+    <input type="url" name="url_jaquette" placeholder="URL de la jaquette">
 
-    {% for jeux in jeux %}
+    <label for="user_id">Ajouter dans la bibliothèque de :</label>
+    <select id="user_id" name="user_id" required>
+      <option value="">Choisir un utilisateur</option>
+      {% for utilisateur in utilisateurs %}
+        <option value="{{ utilisateur['id'] }}">
+          {{ utilisateur['pseudo'] }}
+        </option>
+      {% endfor %}
+    </select>
 
-    <div class="card">
+    <button type="submit">Ajouter à ma bibliothèque</button>
+  </form>
 
-        <h3 class="card-title">{{ jeux[1] }}</h3>
+  <form action="/projet1" method="get">
+    <input type="text" name="titre" value="{{ filtres.titre }}"
+           placeholder="Rechercher un titre">
+    <input type="text" name="genre" value="{{ filtres.genre }}"
+           placeholder="Genre">
+    <input type="number" name="annee" value="{{ filtres.annee }}"
+           placeholder="Année">
+    <input type="number" name="note" min="0" max="10" step="0.1"
+           value="{{ filtres.note }}" placeholder="Note minimale">
 
-        <img class="dragon_img"
-             src="{{ jeux[2] }}"
-             alt="dragon-img">
+    <button type="submit">Rechercher</button>
+    <a href="/projet1">Effacer les filtres</a>
+  </form>
 
-        <p>{{ jeux[3] }}</p>
+  <div class="lien-top5">
+    <a href="/top5">Voir mon top 5</a>
+  </div>
 
-        <p>{{ jeux[4] }}</p>
+  <div class="biblio-joueur">
+    <a href="/bibliotheques">Voir les bibliothèques des autres joueurs</a>
+  </div>
 
-        <ul>
-            <li>{{ jeux[5] }}</li>
-            <li>{{ jeux[6] }}</li>
-        </ul>
+  <div class="cards">
+    {% for jeu in jeux %}
+      <div class="card">
+        <h3 class="card-title">{{ jeu["titre"] }}</h3>
 
-    </div>
+        {% if jeu["url_jaquette"] %}
+          <img
+            class="dragon_img"
+            src="{{ jeu['url_jaquette'] }}"
+            alt="Jaquette de {{ jeu['titre'] }}"
+          >
+        {% endif %}
 
+        <p>Année : {{ jeu["annee_sortie"] }}</p>
+        <p>Genre : {{ jeu["genre"] }}</p>
+        <p>Plateforme : {{ jeu["plateforme"] }}</p>
+        <p>Développeur : {{ jeu["développeur"] }}</p>
+        <p>Note : {{ jeu["note"] }}</p>
+        <p>Statut : {{ jeu["statut"] }}</p>
+
+        <a href="/modifier/{{ jeu['id'] }}">Modifier</a>
+
+        <form action="/supprimer/{{ jeu['id'] }}" method="post">
+          <button type="submit">Supprimer</button>
+        </form>
+      </div>
+    {% else %}
+      <p>Aucun jeu ne correspond à la recherche.</p>
     {% endfor %}
+  </div>
 
-</div>
+</body>
+</html>

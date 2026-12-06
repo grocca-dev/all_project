@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dragon.css') }}">
+  <title>Mon top 5</title>
+</head>
+<body>
+  <h2 class="home-title">Mon top 5</h2>
+
+  <div class="retour-biblio">
+      <a href="/projet1">Retour à ma bibliothèque</a>
+  </div>
+
+  <div class="cards">
+    {% for jeu in jeux %}
+      <div class="card">
+        <h3 class="card-title">{{ jeu["titre"] }}</h3>
+
+        {% if jeu["url_jaquette"] %}
+          <img
+            class="dragon_img"
+            src="{{ jeu['url_jaquette'] }}"
+            alt="Jaquette de {{ jeu['titre'] }}"
+          >
+        {% endif %}
+
+        <p>Note : {{ jeu["note"] }}</p>
+        <p>Genre : {{ jeu["genre"] }}</p>
+        <p>Plateforme : {{ jeu["plateforme"] }}</p>
+      </div>
+    {% else %}
+      <p>Aucun jeu noté pour le moment.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>

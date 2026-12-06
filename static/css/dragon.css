@@ -1,3 +1,42 @@
+a[href="/top5"],
+a[href="/projet1"],
+a[href="/bibliotheques"] {
+  display: inline-block;
+  text-align: center;
+  margin: 12px 6px;
+  padding: 10px 16px;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  border: 1px solid #c084fc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #7c3aed55;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+a[href="/top5"]:hover
+a[href="/projet1"]:hover,
+a[href="/bibliotheques"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px #c084fcaa;
+}
+
+.lien-top5 {
+  display: flex;
+  justify-content: center;
+}
+
+.retour-biblio {
+  display: flex;
+  justify-content: center;
+}
+
+.biblio-joueur {
+  display: flex;
+  justify-content: center;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -35,10 +74,141 @@ h1, h2, h3, h4 {
   margin: 0 0 16px;
 }
 
-form {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 24px;
+/* Formulaires */
+#ajoutJeu,
+form[action="/projet1"] {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 24px;
+  color: #f4edff;
+  background: linear-gradient(145deg, #21133d, #100c20);
+  border: 1px solid #8b5cf6;
+  border-radius: 16px;
+  box-shadow: 0 0 20px #7c3aed55;
+}
+
+/* Champs du formulaire d'ajout */
+#ajoutJeu div {
+  margin-bottom: 14px;
+}
+
+/* Libellés */
+#ajoutJeu label,
+form[action="/projet1"] label {
+  display: block;
+  margin-bottom: 6px;
+  color: #d8b4fe;
+  font-weight: bold;
+}
+
+/* Champs et sélecteurs */
+#ajoutJeu input,
+form[action="/projet1"] input,
+form[action="/projet1"] select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 13px;
+  color: #fff;
+  background: #160f2b;
+  border: 1px solid #6841a5;
+  border-radius: 8px;
+  outline: none;
+}
+
+/* Mise en évidence du champ sélectionné */
+#ajoutJeu input:focus,
+form[action="/projet1"] input:focus,
+form[action="/projet1"] select:focus {
+  border-color: #c084fc;
+  box-shadow: 0 0 10px #a855f788;
+}
+
+/* Boutons */
+#ajoutJeu button,
+form[action="/projet1"] button {
+  margin-top: 12px;
+  padding: 11px 18px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#ajoutJeu button:hover,
+form[action="/projet1"] button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px #c084fcaa;
+}
+
+/* Lien pour effacer les filtres */
+form[action="/projet1"] a {
+  margin-left: 12px;
+  color: #d8b4fe;
+  text-decoration: none;
+}
+
+form[action="/projet1"] a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Recherche : champs côte à côte quand l'écran est assez large */
+form[action="/projet1"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+form[action="/projet1"] button,
+form[action="/projet1"] a {
+  align-self: center;
+}
+
+@media (max-width: 600px) {
+  #ajoutJeu,
+  form[action="/projet1"] {
+    margin: 18px 12px;
+    padding: 18px;
+  }
+
+  form[action="/projet1"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card a,
+.card form button {
+  display: inline-block;
+  margin: 8px 5px 0 0;
+  padding: 9px 14px;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  border: 1px solid #c084fc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card a:hover,
+.card form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px #c084fcaa;
+}
+
+/* Le formulaire de suppression reste compact dans la carte */
+.card form {
+  display: inline-block;
+  margin: 0;
+}
+
+.card form button {
+  background: linear-gradient(90deg, #542078, #8538a8);
 }
 
 /* Grille alignée et responsive */
